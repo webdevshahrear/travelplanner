@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive Travel Planner - 100% Mobile Responsive." />
+  <title>Travel Planner | Mobile Responsive</title>
+
+  <!-- Google Fonts: Outfit -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="#" class="logo">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Travel<strong>Planner</strong></span>
+        </a>
+        
+        <!-- Hamburger Menu Button -->
+        <button class="menu-toggle" id="menu-toggle">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#destinations-section">Destinations</a></li>
+          <li><a href="#dates-section">Dates</a></li>
+          <li><a href="#activities-section">Activities</a></li>
+          <li><a href="#budget-section">Budget</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero__bg" style="background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1920&q=80');"></div>
+    <div class="hero__overlay"></div>
+    <div class="container hero__content">
+      <h1>Plan Your Next Adventure</h1>
+      <p>A simple and efficient way to organize your travel destinations, dates, and budget.</p>
+      <a href="#destinations-section" class="btn btn-primary">Get Started</a>
+    </div>
+  </section>
+
+  <main>
+    <!-- STEP 1: DESTINATIONS -->
+    <section class="planner-section" id="destinations-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="step-badge">Step 01</span>
+          <h2>Select Destinations</h2>
+          <p>Choose one or more places you'd like to visit.</p>
+        </div>
+
+        <div class="destinations-grid" id="destinations-grid">
+          <!-- Dynamically filled by app.js -->
+        </div>
+
+        <div class="selected-summary" id="selected-destinations-display">
+          <h4>Selected:</h4>
+          <div id="dest-list" class="tag-container">
+            <span class="empty-text">No destinations selected.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: DATES -->
+    <section class="planner-section planner-section--alt" id="dates-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="step-badge">Step 02</span>
+          <h2>Travel Dates</h2>
+          <p>Select your departure and return dates.</p>
+        </div>
+        
+        <div class="date-picker-grid">
+          <div class="date-input-group">
+            <label for="start-date">Start Date</label>
+            <input type="date" id="start-date" />
+          </div>
+          <div class="date-input-group">
+            <label for="end-date">End Date</label>
+            <input type="date" id="end-date" />
+          </div>
+        </div>
+        <p class="error-msg" id="date-error"></p>
+      </div>
+    </section>
+
+    <!-- STEP 3: ACTIVITIES -->
+    <section class="planner-section" id="activities-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="step-badge">Step 03</span>
+          <h2>Choose Activities</h2>
+          <p>Select activities to add to your itinerary.</p>
+        </div>
+
+        <div class="activities-grid" id="activities-grid">
+          <!-- Dynamically filled by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: BUDGET -->
+    <section class="planner-section planner-section--alt" id="budget-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="step-badge">Step 04</span>
+          <h2>Estimated Budget</h2>
+          <p>Real-time calculation of your trip expenses.</p>
+        </div>
+        
+        <div class="budget-card">
+          <div class="budget-row">
+            <span>Destinations:</span>
+            <strong id="dest-cost">$0</strong>
+          </div>
+          <div class="budget-row">
+            <span>Activities:</span>
+            <strong id="act-cost">$0</strong>
+          </div>
+          <div class="budget-total">
+            <span>Total Estimate:</span>
+            <strong id="total-cost">$0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Travel Planner. Built for Job Sheet 2.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
